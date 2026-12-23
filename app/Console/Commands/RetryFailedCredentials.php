@@ -172,6 +172,9 @@ class RetryFailedCredentials extends Command
         }
 
         try {
+            if (! str_starts_with($serialized, 'O:')) {
+                $serialized = \Illuminate\Support\Facades\Crypt::decrypt($serialized);
+            }
             $job = unserialize($serialized);
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
             $missing = true;
