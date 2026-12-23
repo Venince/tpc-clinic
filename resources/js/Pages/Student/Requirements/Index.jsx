@@ -3,6 +3,7 @@ import StudentLayout from '@/Layouts/StudentLayout';
 import { useState } from 'react';
 import { ArrowUpTrayIcon, CheckCircleIcon, ClockIcon, XCircleIcon } from '@heroicons/react/24/outline';
 import Modal from '@/Components/UI/Modal';
+import compressImage from '@/utils/compressImage';
 
 export default function StudentRequirements({ types, requirements }) {
     const [uploading, setUploading] = useState(null);
@@ -105,7 +106,14 @@ export default function StudentRequirements({ types, requirements }) {
                                     id="requirement-file"
                                     name="file"
                                     type="file" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"
-                                    onChange={e => setData('file', e.target.files[0])}
+                                    onChange={async e => {
+                                        const input = e.target;
+                                        const file = input.files[0];
+                                        setData('file', null);
+                                        const result = await compressImage(file);
+                                        // Ignore it if the window was closed or another file was picked meanwhile.
+                                        if (input.isConnected && input.files[0] === file) setData('file', result);
+                                    }}
                                     className={`block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-clinic-50 file:text-clinic-700 hover:file:bg-clinic-100 ${errors.file ? 'text-red-500' : ''}`} />
                                 {errors.file && <p className="error-msg">{errors.file}</p>}
                             </div>
