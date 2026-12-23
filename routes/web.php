@@ -327,7 +327,6 @@ Route::middleware(['auth', 'active'])->group(function () {
 
             Route::middleware('profile.completed')->group(function () {
                 Route::get('/dashboard', [Faculty\DashboardController::class, 'index'])->name('dashboard');
-                Route::get('/faculty/{facultyProfile}', [Admin\ProgramController::class, 'showFaculty'])->name('faculty.show');
 
                 Route::get('/appointments',                       [Student\AppointmentController::class, 'index'])->name('appointments.index');
                 Route::get('/appointments/calendar',              [Student\AppointmentController::class, 'index'])->name('appointments.calendar');
