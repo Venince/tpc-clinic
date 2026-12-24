@@ -122,10 +122,6 @@ class HandleInertiaRequests extends Middleware
                 'success' => fn() => $request->session()->get('success'),
                 'error'   => fn() => $request->session()->get('error'),
             ],
-            'ziggy' => fn() => [
-                ...(new \Tighten\Ziggy\Ziggy)->toArray(),
-                'location' => $request->url(),
-            ],
             'notifications' => fn() => $user ? [
                 'unread_count' => $user->unreadNotifications()->count(),
                 'latest'       => $user->notifications()->limit(8)->get()->map(fn($n) => [

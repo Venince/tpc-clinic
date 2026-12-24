@@ -215,9 +215,14 @@ Route::middleware(['auth', 'active'])->group(function () {
             Route::post('/settings/facility-photo', function (\Illuminate\Http\Request $request) {
                 $request->validate(['photo' => 'required|image|mimes:jpg,jpeg,png,webp|max:3072']);
                 $old = \App\Models\Setting::get('facility_photo');
-                if ($old) \Illuminate\Support\Facades\Storage::disk('public')->delete($old);
                 $path = $request->file('photo')->store('facility', 'public');
+                if (! $path) {
+                    return back()->with('error', 'Upload failed. The old photo was kept.');
+                }
                 \App\Models\Setting::set('facility_photo', $path);
+                if ($old) {
+                    \Illuminate\Support\Facades\Storage::disk('public')->delete($old);
+                }
                 return back()->with('success', 'Facility photo updated.');
             })->name('settings.facility-photo');
 
